@@ -191,8 +191,11 @@
     st.forEach(function (n, i) { bar.appendChild(h('i', { cls: t.status === 'done' || i < cur ? 'd' : (i === cur ? 'c' : ''), title: str(n) })); });
     return bar;
   }
+  var TYPES = { code: 'код · Sonnet', check: 'проверка · Haiku', plan: 'план · Opus' };
   function badges(t) {
     var c = cat(t), row = h('div', { cls: 'row' }, h('span', { cls: 'badge ' + CAT[c][1], text: CAT[c][0] }));
+    /* Тип задачи и модель — только показ: веб-страница читает репозиторий токеном «только чтение», сменить тип можно в приложении или командой type. */
+    row.appendChild(h('span', { cls: 'badge b-type', 'data-type': TYPES[t.type] ? t.type : 'code', text: TYPES[t.type] || TYPES.code }));
     if (t.project) row.appendChild(h('span', { cls: 'muted small', text: t.project }));
     var og = openGaps(t);
     if (t.status === 'done' && og) row.appendChild(h('span', { cls: 'badge b-warn', text: 'Готово, но есть открытые пункты: ' + og }));

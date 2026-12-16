@@ -55,6 +55,7 @@ const good = (url) => {
   ok(a.d.querySelector('.task .steps') !== null, 'есть полоса этапов');
   ok(a.d.querySelector('b') === null || !a.d.querySelector('.task b'), 'HTML из названия не превращается в теги');
   ok(a.d.body.textContent.includes('<b>HTML</b>'), 'название с тегами показано как текст');
+  ok(a.d.querySelectorAll('.task .b-type').length === 4 && /код · Sonnet/.test(a.d.querySelector('.task .b-type').textContent), 'значок типа и модели на каждой карточке (по умолчанию код · Sonnet)');
   ok(a.d.getElementById('send').disabled, 'кнопка отправки неактивна');
   ok(/не проверен на реальных файлах/.test(a.d.getElementById('app').textContent), 'пояснение про отправку');
   ok(a.d.body.textContent.includes('Готово, но есть открытые пункты'), 'готово с открытыми пунктами помечено');
