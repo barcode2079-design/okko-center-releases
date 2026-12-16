@@ -1,0 +1,25 @@
+{
+  "format": "okko-center-status/1",
+  "updated_at": "2026-01-10T12:00:00+03:00",
+  "tasks": [
+    {"id":"demo-work","title":"Демо: кнопка «Поделиться» в Заметках","project":"Заметки","source":"chat","stages":["План","Код","Проверка","Релиз"],"stage":1,"status":"in_progress","updated_at":"2026-01-10T11:50:00+03:00",
+     "agent":{"name":"coder","model":"sonnet","where":"сессия на Маке","started_at":"2026-01-10T11:00:00+03:00","action":"Собираю приложение","last_step_at":"2026-01-10T11:58:00+03:00"},
+     "stage_log":[{"n":0,"at":"2026-01-10T11:00:00+03:00"},{"n":1,"at":"2026-01-10T11:20:00+03:00"}],
+     "stage_times":[{"stage":"План","key":"plan","started_at":"2026-01-10T11:00:00+03:00","ended_at":"2026-01-10T11:20:00+03:00","minutes":20,"norm_min":10}],
+     "stage_clock":{"stage":"Код","key":"code","since":"2026-01-10T11:20:00+03:00","minutes":40,"norm_min":30,"level":"yellow"},
+     "over":{"level":"yellow","reason":"сборка идёт долго","doing":"жду ещё 10","at":"2026-01-10T11:55:00+03:00"},
+     "journal":"status/journal/demo-work.json",
+     "gaps":{"unverified":[{"id":"u1","text":"Не проверено на планшете","why":"Нет устройства","open":true,"at":"2026-01-10T11:30:00+03:00"}],"defects":[],"install":[]},"gaps_open":1},
+    {"id":"demo-wait","title":"Демо: подписать приложение «Калькулятор»","project":"Калькулятор","source":"phone","stages":["План","Код","Проверка","Релиз"],"stage":3,"status":"waiting","updated_at":"2026-01-10T10:00:00+03:00","waiting_for":"Вставь ключ подписи в настройки репозитория",
+     "how":{"why":"Без ключа релиз не подписать.","required":true,"required_note":null,"steps":[{"text":"Открой страницу настроек репозитория","url":"https://github.com/example/example/settings","hint":"Справа вверху шестерёнка"},{"text":"Нажми «Add secret»","url":null,"hint":"Кнопка справа от заголовка"}],"after":"Релиз выйдет сам."}},
+    {"id":"demo-stuck","title":"Демо: <b>HTML</b> в названии не должен ломать страницу","project":"Тесты","source":"mac","stages":["План","Код"],"stage":1,"status":"in_progress","updated_at":"2026-01-10T08:00:00+03:00",
+     "stall":{"since":"2026-01-10T09:00:00+03:00","reason":"unknown","reason_text":"помощник давно не писал шагов","mac_action":"Мак проверит процесс помощника."},
+     "block":{"kind":"build_error","why":"Сборка упала","detail":"error: <script>alert(1)</script> not found","unblock":"Починить импорт","who":"Мак"},
+     "queue":{"n":2,"lane":"эмулятор","waits_for":"demo-work","waits_title":"Демо: кнопка","why":"Эмулятор один."}},
+    {"id":"demo-done","title":"Демо: тёмная тема в Диктофоне","project":"Диктофон","source":"chat","stages":["План","Код","Проверка","Релиз"],"stage":3,"status":"done","updated_at":"2026-01-09T18:00:00+03:00","url":"https://github.com/example/example/releases/tag/v1","result":"Сделано и проверено.",
+     "test":{"state":"done","agent":"tester","model":"sonnet","action":"План: 2 пункта, прошло 1","checks":[],"shots":[],"plan":[{"n":1,"do":"Открыть настройки","expect":"виден переключатель темы","status":"pass","detail":"виден"},{"n":2,"do":"Включить тёмную","expect":"фон тёмный","status":"fail","detail":"фон остался светлым"}]},
+     "gaps":{"unverified":[],"defects":[{"id":"d1","text":"Иконка не меняет цвет","why":"Не успели","open":true}],"install":[{"id":"i1","text":"Нужен токен","who":"andrey","open":true,"how":{"why":"Чтобы читать","required":true,"steps":[{"text":"Создай токен","url":"https://github.com/settings/personal-access-tokens/new","hint":"Кнопка справа"}],"after":"Готово."}},{"id":"i2","text":"Java","who":"mac","open":false,"closed_note":"поставлена"}]},"gaps_open":2}
+  ],
+  "activity": [{"at":"2026-01-10T11:58:00+03:00","project":"Заметки","text":"Демо: сборка запущена"}],
+  "mac": {"last_seen":"2026-01-10T12:00:00+03:00","running":1}
+}
